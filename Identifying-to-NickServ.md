@@ -32,7 +32,7 @@ config.ircOptions = {
 };
 ```
 
-It's recommended to use SSL (like in this example, `secure: true`, so the password isn't sent to the IRC server in plain text.
+It's recommended to use SSL (like in this example, `port: 6697` & `secure: true`, so the password isn't sent to the IRC server in plain text.
 
 ## NICKSERV IDENTIFY
 
