@@ -2,9 +2,37 @@ There are at least two methods for identifying TeleIRC to NickServ.
 
 ## SASL PLAIN
 
-***RECOMMENDED***
+***RECOMMENDED*** *as this way the bot is surely identified before joining any channels as it gets identified before non-operator users can even see it being connected.*
 
-*TODO*
+In `config.ircOptions` specify `userName`, set `sasl` to `true` and add the `password` to the end.
+
+For example:
+
+```js
+config.ircOptions = {
+     userName: 'NickServ-Account',
+     realName: 'TeleIRC',
+     port: 6697,
+     localAddress: null,
+     showErrors: true,
+     autoRejoin: true,
+     autoConnect: true,
+     channels: [], // auto generated, do not touch
+     secure: true,
+     selfSigned: false,
+     certExpired: false,
+     floodProtection: true,
+     floodProtectionDelay: 1000,
+     sasl: true,
+     stripColors: true,
+     channelPrefixes: '&#!',
+     messageSplit: 512,
+     encoding: '',
+     password: 'ThePassw0rdShouldNotReadInTheWiki'
+};
+```
+
+It's recommended to use SSL (like in this example, `secure: true`, so the password isn't sent to the IRC server in plain text.
 
 ## NICKSERV IDENTIFY
 
